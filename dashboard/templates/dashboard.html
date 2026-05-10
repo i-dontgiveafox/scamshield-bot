@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Your servers — ScamShield{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-semibold mb-6">Your servers</h1>
+
+{% if not guilds %}
+<div class="text-slate-400">
+  No servers found where you have <span class="text-slate-200">Manage Server</span>.
+  Add the bot to a server you own and reload.
+</div>
+{% else %}
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+  {% for guild in guilds %}
+  <a href="/guild/{{ guild.id }}"
+     class="block p-4 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800">
+    <div class="font-medium truncate">{{ guild.name }}</div>
+    <div class="text-xs text-slate-500 mt-1">id: {{ guild.id }}</div>
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

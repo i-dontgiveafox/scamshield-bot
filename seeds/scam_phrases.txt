@@ -1,0 +1,28 @@
+# Default scam phrase blocklist for OCR text matching.
+# One phrase per line. Comments (#) and blank lines ignored.
+# Load with /scamshield phrases load (admin command) or via seed_loader on first run.
+
+free crypto
+free nitro
+free discord nitro
+free steam
+giveaway
+mr beast giveaway
+mrbeast casino
+kai cenat
+50,000 giveaway
+$50,000
+$10,000 giveaway
+claim now
+click to claim
+verify your wallet
+connect wallet
+discord airdrop
+nft airdrop
+crypto airdrop
+limited time offer
+exclusive drop
+selected winner
+won prize
+selected for
+secure your account

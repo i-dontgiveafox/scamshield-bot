@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Server {{ guild_id }} — ScamShield{% endblock %}
+{% block content %}
+<a href="/" class="text-sm text-slate-400 hover:text-slate-200 mb-4 inline-block">← back to your servers</a>
+
+<h1 class="text-2xl font-semibold mb-6">Settings</h1>
+
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+  <div class="p-5 bg-slate-900 rounded-lg border border-slate-800">
+    <h2 class="font-semibold mb-3">Default action</h2>
+    <form action="/guild/{{ guild_id }}/action" method="post" class="flex gap-2">
+      <select name="action" class="bg-slate-950 border border-slate-700 rounded px-3 py-2 flex-1">
+        {% for a in actions %}
+        <option value="{{ a }}" {% if cfg.action == a %}selected{% endif %}>{{ a }}</option>
+        {% endfor %}
+      </select>
+      <button class="px-4 py-2 rounded bg-indigo-600 hover:bg-indigo-500">Save</button>
+    </form>
+  </div>
+
+  <div class="p-5 bg-slate-900 rounded-lg border border-slate-800">
+    <h2 class="font-semibold mb-3">Alert channel</h2>
+    <form action="/guild/{{ guild_id }}/alerts" method="post" class="flex gap-2">
+      <input name="channel_id" type="text"
+             value="{{ cfg.alert_channel_id or '' }}"
+             placeholder="paste channel ID"
+             class="bg-slate-950 border border-slate-700 rounded px-3 py-2 flex-1" />
+      <button class="px-4 py-2 rounded bg-indigo-600 hover:bg-indigo-500">Save</button>
+    </form>
+    <p class="text-xs text-slate-500 mt-2">
+      Right-click any channel in Discord (with Developer Mode on) → Copy Channel ID.
+    </p>
+  </div>
+
+  <div class="p-5 bg-slate-900 rounded-lg border border-slate-800">
+    <h2 class="font-semibold mb-3">Recovery DM</h2>
+    <form action="/guild/{{ guild_id }}/dm" method="post" class="flex gap-2">
+      <select name="enabled" class="bg-slate-950 border border-slate-700 rounded px-3 py-2 flex-1">
+        <option value="on" {% if cfg.dm_recovery_enabled %}selected{% endif %}>On</option>
+        <option value="off" {% if not cfg.dm_recovery_enabled %}selected{% endif %}>Off</option>
+      </select>
+      <button class="px-4 py-2 rounded bg-indigo-600 hover:bg-indigo-500">Save</button>
+    </form>
+    <p class="text-xs text-slate-500 mt-2">
+      When ScamShield catches a user, send them a DM explaining how to secure their account.
+    </p>
+  </div>
+
+  <div class="p-5 bg-slate-900 rounded-lg border border-slate-800">
+    <h2 class="font-semibold mb-3">Subscription</h2>
+    <p class="text-sm">
+      Tier: <span class="font-semibold">{% if quota.is_premium_ai %}Premium AI{% elif quota.is_premium %}Premium{% else %}Free{% endif %}</span>
+    </p>
+    <p class="text-sm mt-1">
+      Image-scan credits this month:
+      {% if quota.limit < 0 %}
+        unlimited
+      {% else %}
+        {{ quota.used }} / {{ quota.limit }}
+      {% endif %}
+    </p>
+    {% if not quota.is_premium %}
+    <a href="https://discord.com/application-directory/{{ cfg.guild_id }}"
+       class="inline-block mt-3 text-indigo-400 hover:text-indigo-300 text-sm">
+      Upgrade to Premium →
+    </a>
+    {% endif %}
+  </div>
+
+</section>
+
+<section class="mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+  <div class="p-5 bg-slate-900 rounded-lg border border-slate-800">
+    <h2 class="font-semibold mb-3">Allowlist a user</h2>
+    <form action="/guild/{{ guild_id }}/allow" method="post" class="flex gap-2 mb-3">
+      <input name="user_id" type="text" placeholder="user ID"
+             class="bg-slate-950 border border-slate-700 rounded px-3 py-2 flex-1" />
+      <button class="px-4 py-2 rounded bg-emerald-600 hover:bg-emerald-500">Allow</button>
+    </form>
+    <form action="/guild/{{ guild_id }}/deny" method="post" class="flex gap-2">
+      <input name="user_id" type="text" placeholder="user ID"
+             class="bg-slate-950 border border-slate-700 rounded px-3 py-2 flex-1" />
+      <button class="px-4 py-2 rounded bg-rose-600 hover:bg-rose-500">Remove</button>
+    </form>
+    <p class="text-xs text-slate-500 mt-2">
+      Allowlisted users still get scanned but never get auto-punished — only an alert.
+    </p>
+  </div>
+
+  <div class="p-5 bg-slate-900 rounded-lg border border-slate-800">
+    <h2 class="font-semibold mb-3">Active scam phrases ({{ phrases|length }})</h2>
+    <ul class="text-sm space-y-1 max-h-60 overflow-auto">
+      {% for p in phrases %}
+      <li class="font-mono text-slate-400">
+        {{ p.phrase }}{% if p.guild_id is none %} <span class="text-slate-600">(global)</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="text-xs text-slate-500 mt-2">
+      Use <code>/scamphrases add &lt;phrase&gt;</code> in Discord to add custom phrases.
+    </p>
+  </div>
+</section>
+
+{% endblock %}

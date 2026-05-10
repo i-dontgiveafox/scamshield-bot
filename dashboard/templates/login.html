@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Sign in — ScamShield{% endblock %}
+{% block content %}
+<div class="text-center max-w-xl mx-auto py-20">
+  <h1 class="text-3xl font-semibold mb-3">ScamShield Dashboard</h1>
+  <p class="text-slate-400 mb-8">
+    Sign in with Discord to manage your servers' anti-scam settings.
+  </p>
+  <a href="/auth/login"
+     class="inline-block px-6 py-3 rounded-lg bg-indigo-600 hover:bg-indigo-500 font-medium">
+    Sign in with Discord
+  </a>
+</div>
+{% endblock %}

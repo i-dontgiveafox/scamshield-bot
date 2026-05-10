@@ -1,0 +1,18 @@
+[Unit]
+Description=ScamShield Discord bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=scamshield
+WorkingDirectory=/opt/scamshield
+EnvironmentFile=/opt/scamshield/.env
+ExecStart=/opt/scamshield/.venv/bin/python -m bot.main
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

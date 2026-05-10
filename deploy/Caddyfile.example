@@ -1,0 +1,12 @@
+# Caddyfile for ScamShield dashboard.
+# Save as /etc/caddy/Caddyfile, then `sudo systemctl restart caddy`.
+# Replace yourdomain.com with your real domain.
+
+dashboard.yourdomain.com {
+    reverse_proxy 127.0.0.1:8000
+    encode gzip zstd
+    log {
+        output file /var/log/caddy/scamshield-dashboard.log
+        format console
+    }
+}

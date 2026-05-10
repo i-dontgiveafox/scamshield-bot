@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}ScamShield{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <header class="border-b border-slate-800 px-6 py-4 flex items-center justify-between">
+    <a href="/" class="text-xl font-semibold tracking-tight">ScamShield</a>
+    {% if user %}
+    <form action="/auth/logout" method="post" class="text-sm">
+      <span class="text-slate-400 mr-3">{{ user.name }}</span>
+      <button class="px-3 py-1 rounded bg-slate-800 hover:bg-slate-700">Sign out</button>
+    </form>
+    {% endif %}
+  </header>
+  <main class="max-w-5xl mx-auto px-6 py-10">{% block content %}{% endblock %}</main>
+</body>
+</html>
